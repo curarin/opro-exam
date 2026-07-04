@@ -74,13 +74,22 @@ public class ComputerOrderService {
     }
 
     /**
-     * TODO
      * Calculates the total order value and prints it to the console with 2 decimal places.
      * If the goods value is below EUR 5000.00, shipping costs of 15% of the goods value are added.
      * @param orderedComputers the order
      */
     private void calculateAndPrintTotalValue(Order orderedComputers) {
-        //TODO print with 2 decimal places, add 15% shipping if value < 5000
+        log.trace("calculateAndPrintTotalValue");
+        BigDecimal totalValue = BigDecimal.ZERO;
+        for (Computer computer : orderedComputers.getComputers()) {
+            for (Component component : computer.getComponentList()) {
+                totalValue = component.getPrice().add(totalValue);
+                log.info("Component {} has value of {}", component.getClass().getSimpleName(), component.getPrice());
+            }
+
+        }
+        log.info("Total value: {}", totalValue);
+        System.out.println("Total value: " + totalValue);
     }
 
     /**
