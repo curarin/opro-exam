@@ -1,9 +1,16 @@
 package org.lecture;
 
+import lombok.extern.log4j.Log4j2;
+import org.lecture.computer.Computer;
 import org.lecture.computer.ComputerType;
+import org.lecture.factory.GamingPCFactory;
+import org.lecture.factory.HomeServerFactory;
+import org.lecture.factory.OfficePCFactory;
+import org.lecture.factory.StreamingPCFactory;
 
 import java.util.Map;
 
+@Log4j2
 public class ComputerOrderService {
 
     public void run() {
@@ -21,14 +28,44 @@ public class ComputerOrderService {
     }
 
     /**
-     * TODO: Creates the Order with all ordered items using the pattern
      *
      * @return the created computers
      */
     private Order createOrder(Map<ComputerType, Integer> computerOrder) {
-        //TODO initialise order
-        Order orderedComputers = null;
-        //TODO create here
+        log.trace("createOrder");
+        Order orderedComputers = new Order();
+        GamingPCFactory gamingPCFactory = new GamingPCFactory();
+        OfficePCFactory officePCFactory = new OfficePCFactory();
+        StreamingPCFactory streamingPCFactory = new StreamingPCFactory();
+        HomeServerFactory homeServerFactory = new HomeServerFactory();
+
+        for (Map.Entry<ComputerType, Integer> entry : computerOrder.entrySet()) {
+            if (entry.getKey().equals(ComputerType.GAMINGPC)) {
+                int quantity = entry.getValue();
+                log.info("Creating {} gaming PCs", quantity);
+                for (int i = 0; i < quantity; i++) {
+                    orderedComputers.addComputer(gamingPCFactory.buildComputer());
+                }
+            } else if (entry.getKey().equals(ComputerType.OFFICEPC)) {
+                int quantity = entry.getValue();
+                log.info("Creating {} office PCs", quantity);
+                for (int i = 0; i < quantity; i++) {
+                    orderedComputers.addComputer(officePCFactory.buildComputer());
+                }
+            } else if (entry.getKey().equals(ComputerType.STREAMINGPC)) {
+                int quantity = entry.getValue();
+                log.info("Creating {} streaming PCs", quantity);
+                for (int i = 0; i < quantity; i++) {
+                    orderedComputers.addComputer(streamingPCFactory.buildComputer());
+                }
+            } else if (entry.getKey().equals(ComputerType.HOMESERVER)) {
+                int quantity = entry.getValue();
+                log.info("Creating {} home server PCs", quantity);
+                for (int i = 0; i < quantity; i++) {
+                    orderedComputers.addComputer(homeServerFactory.buildComputer());
+                }
+            }
+        }
         return orderedComputers;
     }
 
