@@ -82,7 +82,18 @@ public class ComputerOrderService {
      */
     private void calculateAndPrintTotalValue(Order orderedComputers) {
         log.trace("calculateAndPrintTotalValue");
-        System.out.println("Total Price in EUR: " + processComponents(orderedComputers).price());
+        BigDecimal currentPrice = processComponents(orderedComputers).price();
+        log.info("Current price: {}", currentPrice);
+        BigDecimal finalPrice = BigDecimal.ZERO;
+        if (currentPrice.compareTo(new BigDecimal("5000")) > 0) {
+            BigDecimal shippingCosts = currentPrice.divide(BigDecimal.valueOf(100)).multiply(BigDecimal.valueOf(15));
+            log.info("Shipping costs is {}", shippingCosts);
+            finalPrice = currentPrice.add(shippingCosts);
+        } else {
+            log.info("No shipping costs added");
+            finalPrice = currentPrice;
+        }
+        System.out.println("Total Price in EUR: " + finalPrice);
 
     }
 
