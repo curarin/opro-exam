@@ -1,6 +1,7 @@
 package org.lecture;
 
 import lombok.extern.log4j.Log4j2;
+import org.lecture.components.Component;
 import org.lecture.computer.Computer;
 import org.lecture.computer.ComputerType;
 import org.lecture.factory.GamingPCFactory;
@@ -8,23 +9,26 @@ import org.lecture.factory.HomeServerFactory;
 import org.lecture.factory.OfficePCFactory;
 import org.lecture.factory.StreamingPCFactory;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 @Log4j2
 public class ComputerOrderService {
 
     public void run() {
+        log.trace("run");
         // Both orders are processed one after another.
         processOrder("order.csv");
         processOrder("order2.csv");
     }
 
     private void processOrder(String fileName) {
+        log.trace("processOrder");
         Map<ComputerType, Integer> orderItems = FileReader.readFile(fileName);
         orderItems.forEach((key, val) -> System.out.printf("%s: %d\n", key, val));
         Order orderedComputers = createOrder(orderItems);
         calculateAndPrintTotalValue(orderedComputers);
-        //TODO calculate and print total power consumption in kW with 3 decimal places
+        calculateAndPrintTotalWattConsumption(orderedComputers);
     }
 
     /**
@@ -77,5 +81,23 @@ public class ComputerOrderService {
      */
     private void calculateAndPrintTotalValue(Order orderedComputers) {
         //TODO print with 2 decimal places, add 15% shipping if value < 5000
+    }
+
+    /**
+     * Calculates the total watt comsumption and prints it to console
+     * @param orderedComputers the order
+     */
+    private void calculateAndPrintTotalWattConsumption(Order orderedComputers) {
+        log.trace("calculateAndPrintTotalWattConsumption");
+        BigDecimal totalWattConsumption = BigDecimal.ZERO;
+        for (Computer computer : orderedComputers.getComputers()) {
+            for (Component component : computer.getComponentList()) {
+                int powerInWatt = component.getPowerInWatt();
+                log.info("Component {} has {} power in watt", component.getClass().getSimpleName(), powerInWatt);
+                totalWattConsumption = totalWattConsumption.add(BigDecimal.valueOf(powerInWatt));
+            }
+        }
+        log.info("Total watt consumption: {}", totalWattConsumption);
+        System.out.println("Total watt consumption: " + totalWattConsumption);
     }
 }
