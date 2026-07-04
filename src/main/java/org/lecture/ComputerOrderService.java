@@ -9,6 +9,8 @@ import org.lecture.factory.GamingPCFactory;
 import org.lecture.factory.HomeServerFactory;
 import org.lecture.factory.OfficePCFactory;
 import org.lecture.factory.StreamingPCFactory;
+import org.lecture.strategy.ShippingCostStrategy;
+import org.lecture.strategy.StandardPriceStrategy;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -86,13 +88,12 @@ public class ComputerOrderService {
         log.info("Current price: {}", currentPrice);
         BigDecimal finalPrice = BigDecimal.ZERO;
         if (currentPrice.compareTo(new BigDecimal("5000")) > 0) {
-            BigDecimal shippingCosts = currentPrice.divide(BigDecimal.valueOf(100)).multiply(BigDecimal.valueOf(15));
-            log.info("Shipping costs is {}", shippingCosts);
-            finalPrice = currentPrice.add(shippingCosts);
+            orderedComputers.setPriceStrategy(new ShippingCostStrategy());
         } else {
+            orderedComputers.setPriceStrategy(new StandardPriceStrategy());
             log.info("No shipping costs added");
-            finalPrice = currentPrice;
         }
+        finalPrice = orderedComputers.calculateFinalPrice(currentPrice);
         System.out.println("Total Price in EUR: " + finalPrice);
 
     }
