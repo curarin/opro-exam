@@ -25,6 +25,11 @@ public class ComputerOrderService {
         processOrder("order2.csv");
     }
 
+    /**
+     * processes the order
+     *
+     * @param fileName filename as string
+     */
     private void processOrder(String fileName) {
         log.trace("processOrder");
         Map<ComputerType, Integer> orderItems = FileReader.readFile(fileName);
@@ -94,7 +99,6 @@ public class ComputerOrderService {
         }
         finalPrice = orderedComputers.calculateFinalPrice(currentPrice);
         System.out.println("Total Price in EUR: " + finalPrice);
-
     }
 
     /**
@@ -109,6 +113,7 @@ public class ComputerOrderService {
 
     /**
      * Processes the Components and calculates metrics - pushes to DTO
+     *
      * @param orderedComputers order
      * @return DTO
      */

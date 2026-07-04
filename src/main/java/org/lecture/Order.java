@@ -1,6 +1,7 @@
 package org.lecture;
 
 import lombok.Getter;
+import lombok.Setter;
 import org.lecture.computer.Computer;
 import org.lecture.strategy.PriceStrategy;
 import org.lecture.strategy.StandardPriceStrategy;
@@ -14,6 +15,7 @@ import java.util.Map;
 @Getter
 public class Order {
     List<Computer> computers = new ArrayList<Computer>();
+    @Setter
     private PriceStrategy priceStrategy = new StandardPriceStrategy();
 
     /**
@@ -24,10 +26,11 @@ public class Order {
         computers.add(computer);
     }
 
-    public void setPriceStrategy(PriceStrategy priceStrategy) {
-        this.priceStrategy = priceStrategy;
-    }
-
+    /**
+     * Calculates the final price of the Order
+     * @param currentPrice current price - raw good value basically
+     * @return price after the pricing strategy was applied
+     */
     public BigDecimal calculateFinalPrice(BigDecimal currentPrice) {
         return priceStrategy.calculate(currentPrice);
     }

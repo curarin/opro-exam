@@ -4,6 +4,9 @@ import lombok.extern.log4j.Log4j2;
 
 import java.math.BigDecimal;
 
+/**
+ * Adds 15% of Shipping Costs to current price
+ */
 @Log4j2
 public class ShippingCostStrategy implements PriceStrategy {
     @Override
