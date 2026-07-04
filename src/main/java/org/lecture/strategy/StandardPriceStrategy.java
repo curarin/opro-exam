@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 public class StandardPriceStrategy implements PriceStrategy {
     @Override
     public BigDecimal calculate(BigDecimal price) {
+        log.info("No shipping costs added");
         return price;
     }
 }

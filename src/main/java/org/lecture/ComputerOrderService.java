@@ -91,7 +91,6 @@ public class ComputerOrderService {
             orderedComputers.setPriceStrategy(new ShippingCostStrategy());
         } else {
             orderedComputers.setPriceStrategy(new StandardPriceStrategy());
-            log.info("No shipping costs added");
         }
         finalPrice = orderedComputers.calculateFinalPrice(currentPrice);
         System.out.println("Total Price in EUR: " + finalPrice);
