@@ -92,7 +92,7 @@ public class ComputerOrderService {
         BigDecimal currentPrice = processComponents(orderedComputers).price();
         log.info("Current price: {}", currentPrice);
         BigDecimal finalPrice = BigDecimal.ZERO;
-        if (currentPrice.compareTo(new BigDecimal("5000")) > 0) {
+        if (currentPrice.compareTo(new BigDecimal("5000")) < 0) {
             orderedComputers.setPriceStrategy(new ShippingCostStrategy());
         } else {
             orderedComputers.setPriceStrategy(new StandardPriceStrategy());
@@ -131,7 +131,7 @@ public class ComputerOrderService {
                 totalWattConsumption = totalWattConsumption.add(BigDecimal.valueOf(powerInWatt));
             }
         }
-        BigDecimal totalKwConsumption = totalWattConsumption.divide(BigDecimal.valueOf(100));
+        BigDecimal totalKwConsumption = totalWattConsumption.divide(BigDecimal.valueOf(1000));
 
         log.info("Total kW consumption: {}", totalKwConsumption);
         log.info("Total value: {}", totalValue);
