@@ -97,7 +97,8 @@ public class ComputerOrderService {
                 totalWattConsumption = totalWattConsumption.add(BigDecimal.valueOf(powerInWatt));
             }
         }
-        log.info("Total watt consumption: {}", totalWattConsumption);
-        System.out.println("Total watt consumption: " + totalWattConsumption);
+        BigDecimal totalKwConsumption = totalWattConsumption.divide(BigDecimal.valueOf(100));
+        log.info("Total kW consumption: {}", totalKwConsumption);
+        System.out.println("Total kW consumption: " + totalKwConsumption);
     }
 }
